@@ -1,11 +1,12 @@
 /** @type {import('next').NextConfig} */
+const backendUrl = process.env.BACKEND_URL || 'http://localhost:8765';
+
 const nextConfig = {
-  // 允许跨域代理到后端
   async rewrites() {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:8765/api/:path*',
+        destination: `${backendUrl}/api/:path*`,
       },
     ];
   },
