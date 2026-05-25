@@ -1,0 +1,72 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+.vs/
+
+# Node / Next / frontend builds
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/coverage/
+**/.turbo/
+**/.parcel-cache/
+**/.vite/
+**/*.tsbuildinfo
+
+# Python cache and virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+pip-wheel-metadata/
+
+# Python packaging / test artifacts
+*.egg-info/
+.eggs/
+.coverage
+.coverage.*
+htmlcov/
+
+# Logs and runtime files
+*.log
+*.pid
+*.seed
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Generated model / ML artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+runs/
+exp/
+tensorboard/
+data/
+raw_wav/
+pretrained_models/
+
+# Misc archives and caches
+*.tar
+*.zip
+*.gz
