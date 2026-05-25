@@ -3,29 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0F172A;
-  --bg-card: #1E293B;
-  --bg-card-hover: #334155;
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --border-color: #334155;
+  --bg-primary: #FFF4D8;
+  --bg-secondary: #FFE8BF;
+  --bg-card: #FFFDF7;
+  --bg-card-hover: #FFF6E4;
+  --text-primary: #6F3511;
+  --text-secondary: #9B6A3A;
+  --text-muted: #B58B62;
+  --border-color: #F4C985;
+  --brand-orange: #FF9A1F;
+  --brand-coral: #F56D5F;
+  --brand-green: #4A9F75;
+  --brand-blue: #3487A3;
+  --shadow-warm: 0 18px 45px rgba(154, 86, 23, 0.14);
 }
 
 body {
-  background: var(--bg-primary);
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 216, 142, 0.55), transparent 30%),
+    radial-gradient(circle at 86% 18%, rgba(255, 168, 126, 0.32), transparent 28%),
+    linear-gradient(135deg, #fff8e9 0%, #fff0cd 46%, #ffe1b6 100%);
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Nunito', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
 }
 
 /* 自定义滚动条 */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-track { background: #fff2d5; }
+::-webkit-scrollbar-thumb { background: #e4ad63; border-radius: 999px; }
 
 /* 状态卡片动画 */
 @keyframes status-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); }
+  0%, 100% { box-shadow: 0 18px 45px rgba(245, 109, 95, 0.18); }
+  50% { box-shadow: 0 22px 58px rgba(255, 154, 31, 0.28); }
 }
 
 .status-card-glow {
@@ -43,17 +54,34 @@ body {
 
 /* 渐变文字 */
 .gradient-text {
-  background: linear-gradient(135deg, #6366F1, #8B5CF6, #06B6D4);
+  background: linear-gradient(135deg, #7A3B12 0%, #FF9A1F 42%, #F56D5F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* 玻璃态卡片 */
+/* 暖阳卡片 */
 .glass-card {
-  background: rgba(30, 41, 59, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(255, 253, 247, 0.92);
+  border: 1px solid rgba(244, 201, 133, 0.72);
+  box-shadow: var(--shadow-warm);
+}
+
+.warm-panel {
+  background: linear-gradient(145deg, rgba(255, 253, 247, 0.96), rgba(255, 239, 205, 0.9));
+  border: 1px solid rgba(244, 201, 133, 0.78);
+  box-shadow: var(--shadow-warm);
+}
+
+.brand-button {
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-coral));
+  color: white;
+  box-shadow: 0 12px 24px rgba(245, 109, 95, 0.22);
+}
+
+.brand-button:hover {
+  filter: saturate(1.08) brightness(1.02);
+  transform: translateY(-1px);
 }
 
 /* 环形进度条 */

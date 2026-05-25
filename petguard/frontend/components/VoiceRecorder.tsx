@@ -235,26 +235,26 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
     <div className="space-y-3">
       {/* 权限状态 */}
       {permission === 'denied' && (
-        <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-sm text-red-300">
+        <div className="p-3 bg-[#ffe1e9] border border-[#f6a6a0] rounded-xl text-sm text-[#b94235]">
           🚫 麦克风权限已拒绝。请在浏览器设置 → 隐私 → 麦克风中允许访问。
         </div>
       )}
 
       {error && permission !== 'denied' && (
-        <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-sm text-red-300">
+        <div className="p-3 bg-[#ffe1e9] border border-[#f6a6a0] rounded-xl text-sm text-[#b94235]">
           ⚠️ {error}
         </div>
       )}
 
       {/* 录音状态 */}
       {recording ? (
-        <div className="p-4 bg-red-500/10 border-2 border-red-500/50 rounded-2xl animate-pulse">
+        <div className="p-4 bg-[#ffe1e9] border-2 border-[#f56d5f]/60 rounded-2xl animate-pulse">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+              <div className="w-3 h-3 bg-[#f56d5f] rounded-full animate-pulse" />
               <div>
-                <p className="text-red-300 font-medium">🔴 正在录音...</p>
-                <p className="text-red-400/70 text-xs">
+                <p className="text-[#b94235] font-semibold">🔴 正在录音...</p>
+                <p className="text-[#b94235]/70 text-xs">
                   已录制 {duration} 秒
                   {duration < 3 ? ' · 还需录制至少 3 秒' : 
                    duration < 10 ? ' · 🟡 基础质量' : 
@@ -271,7 +271,7 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
             {Array.from({ length: 20 }).map((_, i) => (
               <div
                 key={i}
-                className="w-1 bg-red-400 rounded-full animate-pulse"
+                className="w-1 bg-[#f56d5f] rounded-full animate-pulse"
                 style={{
                   height: `${15 + Math.random() * 70}%`,
                   animationDelay: `${i * 0.1}s`,
@@ -283,7 +283,7 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
           
           <button
             onClick={stopRecording}
-            className="w-full mt-3 py-2 bg-red-600 hover:bg-red-500 text-white text-sm font-medium rounded-xl transition-colors"
+            className="w-full mt-3 py-2 bg-[#f56d5f] hover:bg-[#e95f52] text-white text-sm font-semibold rounded-xl transition-colors"
           >
             ⏹️ 停止录音
           </button>
@@ -292,13 +292,13 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
         /* 录音完成 → 训练流程 */
         <div className="space-y-3">
           {/* 录音完成卡片 */}
-          <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl">
+          <div className="p-4 bg-[#ddf4d8] border border-[#91cf9a] rounded-2xl">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-emerald-400">✅</span>
+                <span className="text-[#4a9f75]">✅</span>
                 <div>
-                  <p className="text-emerald-300 font-medium text-sm">声纹样本已录制</p>
-                  <p className="text-emerald-400/60 text-xs">
+                  <p className="text-[#2f7c58] font-semibold text-sm">声纹样本已录制</p>
+                  <p className="text-[#4a9f75]/80 text-xs">
                     时长 {duration} 秒 · 
                     {duration < 3 ? ' ⚠️ 不足' : duration < 10 ? ' 🟡 基础' : duration < 30 ? ' 🟢 良好' : ' ⭐ 优秀'}
                   </p>
@@ -314,11 +314,11 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
             
             <div className="flex gap-2">
               <button onClick={playRecording}
-                className="flex-1 py-2 bg-emerald-600/50 hover:bg-emerald-600 text-emerald-200 text-sm rounded-xl">
+                className="flex-1 py-2 bg-[#4a9f75] hover:bg-[#3f8f67] text-white text-sm rounded-xl">
                 ▶️ 试听
               </button>
               <button onClick={reset}
-                className="flex-1 py-2 bg-slate-600/50 hover:bg-slate-600 text-slate-300 text-sm rounded-xl">
+                className="flex-1 py-2 bg-white hover:bg-[#fff7df] text-[#7a3b12] border border-[#f4c985] text-sm rounded-xl">
                 🔄 重录
               </button>
             </div>
@@ -326,40 +326,40 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
 
           {/* 训练按钮 + 进度 */}
           {!trainResult ? (
-            <div className="p-4 bg-purple-500/10 border border-purple-500/30 rounded-2xl">
+            <div className="p-4 bg-[#fff0cf] border border-[#f4c985] rounded-2xl">
               {!training ? (
                 <>
-                  <p className="text-purple-300 text-sm font-medium mb-2">
+                  <p className="text-[#7a3b12] text-sm font-semibold mb-2">
                     🧠 开始音色训练
                   </p>
-                  <p className="text-xs text-purple-400/60 mb-3">
-                    将录制的声音样本发送到 AI 模型进行训练。
+                  <p className="text-xs text-[#9b6a3a] mb-3">
+                    将录制的声音样本发送到智能音色模型进行训练。
                     训练完成后即可用您的声音生成安抚语音。
                   </p>
                   <button
                     onClick={startTraining}
-                    className="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium rounded-xl transition-colors"
+                    className="w-full py-2.5 brand-button text-sm font-semibold rounded-xl transition-all"
                   >
                     🚀 开始训练音色模型
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="text-purple-300 text-sm font-medium mb-2">
+                  <p className="text-[#7a3b12] text-sm font-semibold mb-2">
                     ⚙️ {trainStatus}
                   </p>
                   {/* 进度条 */}
-                  <div className="h-2 bg-slate-700 rounded-full overflow-hidden mb-2">
+                  <div className="h-2 bg-white/80 rounded-full overflow-hidden mb-2 border border-[#f4c985]/60">
                     <div
-                      className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#ff9a1f] to-[#f56d5f] rounded-full transition-all duration-500"
                       style={{ width: `${trainProgress}%` }}
                     />
                   </div>
-                  <p className="text-xs text-purple-400/60 text-right">
+                  <p className="text-xs text-[#9b6a3a] text-right">
                     {Math.round(trainProgress)}%
                   </p>
                   {trainMode && (
-                    <p className="text-[10px] text-purple-500 mt-1">
+                    <p className="text-[10px] text-[#b36a11] mt-1">
                       训练模式: {trainMode}
                     </p>
                   )}
@@ -368,25 +368,25 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
             </div>
           ) : (
             /* 训练完成 */
-            <div className="p-4 bg-pink-500/10 border border-pink-500/30 rounded-2xl">
+            <div className="p-4 bg-[#ffe1e9] border border-[#f6a6b7] rounded-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-pink-400 text-lg">🎉</span>
+                <span className="text-[#f56d5f] text-lg">🎉</span>
                 <div>
-                  <p className="text-pink-300 font-medium text-sm">音色训练完成！</p>
-                  <p className="text-pink-400/60 text-xs">
+                  <p className="text-[#b94235] font-semibold text-sm">音色训练完成！</p>
+                  <p className="text-[#b94235]/70 text-xs">
                     Voice ID: {trainResult.voice_id.slice(0, 16)}...
                   </p>
                 </div>
               </div>
               {trainResult.audio_base64 && (
                 <div className="mt-2">
-                  <p className="text-xs text-pink-400/60 mb-1">🎵 试听生成的安抚语音:</p>
+                  <p className="text-xs text-[#b94235]/70 mb-1">🎵 试听生成的安抚语音:</p>
                   <audio controls className="w-full h-8"
                     src={`data:audio/wav;base64,${trainResult.audio_base64}`} />
                 </div>
               )}
               <button onClick={reset}
-                className="w-full mt-3 py-2 bg-slate-600/50 hover:bg-slate-600 text-slate-300 text-sm rounded-xl">
+                className="w-full mt-3 py-2 bg-white hover:bg-[#fff7df] text-[#7a3b12] border border-[#f4c985] text-sm rounded-xl">
                 🔄 重新录制与训练
               </button>
             </div>
@@ -394,16 +394,16 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
         </div>
       ) : (
         /* 初始状态 */
-        <div className="p-4 bg-slate-800/50 border border-slate-600/30 rounded-2xl">
+        <div className="p-4 bg-[#fff7df] border border-[#f4c985] rounded-2xl">
           <div className="text-center">
             <button
               onClick={startRecording}
-              className="w-16 h-16 bg-indigo-600 hover:bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/30"
+              className="w-16 h-16 brand-button rounded-full flex items-center justify-center mx-auto mb-3 transition-all hover:scale-105 active:scale-95"
             >
               <span className="text-2xl">🎙️</span>
             </button>
-            <p className="text-slate-300 text-sm font-medium">录制声纹样本</p>
-            <p className="text-slate-500 text-xs mt-1">
+            <p className="text-[#7a3b12] text-sm font-semibold">录制声纹样本</p>
+            <p className="text-[#9b6a3a] text-xs mt-1">
               点击开始录音，用自然的语气对宠物说话
             </p>
             
@@ -414,19 +414,19 @@ export default function VoiceRecorder({ onRecordingComplete }: VoiceRecorderProp
                 { sec: 10, label: '推荐', quality: '🟢 良好', desc: '音色清晰' },
                 { sec: 30, label: '最佳', quality: '⭐ 优秀', desc: '情感丰富' },
               ].map(item => (
-                <div key={item.sec} className="bg-slate-700/50 rounded-lg py-2 px-1">
-                  <p className="text-lg font-bold text-white">{item.sec}<span className="text-xs text-slate-400">s</span></p>
-                  <p className="text-[10px] text-slate-500">{item.label}</p>
-                  <p className="text-[10px] text-slate-400">{item.quality}</p>
+                <div key={item.sec} className="bg-white/85 rounded-lg py-2 px-1 border border-[#f4c985]/60">
+                  <p className="text-lg font-black text-[#7a3b12]">{item.sec}<span className="text-xs text-[#9b6a3a]">s</span></p>
+                  <p className="text-[10px] text-[#b58b62]">{item.label}</p>
+                  <p className="text-[10px] text-[#9b6a3a]">{item.quality}</p>
                 </div>
               ))}
             </div>
           </div>
           
           {/* 录音提示 */}
-          <div className="mt-3 p-2 bg-slate-700/30 rounded-lg">
-            <p className="text-xs text-slate-400">
-              💡 <span className="text-slate-300">示例文本：</span>
+          <div className="mt-3 p-2 bg-white/75 rounded-lg border border-[#f4c985]/50">
+            <p className="text-xs text-[#9b6a3a]">
+              💡 <span className="text-[#7a3b12]">示例文本：</span>
               "豆包乖，爸爸在呢，安静下来吧~"
             </p>
           </div>

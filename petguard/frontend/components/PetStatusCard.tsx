@@ -20,30 +20,30 @@ const BEHAVIOR_EMOJI: Record<string, string> = {
 
 // 状态→背景色
 const STATE_BG: Record<string, string> = {
-  sleeping: 'from-slate-600 to-slate-800',
-  resting: 'from-cyan-600 to-blue-800',
-  playing: 'from-emerald-600 to-teal-800',
-  exploring: 'from-violet-600 to-purple-800',
-  eating: 'from-amber-600 to-orange-800',
-  mild_anxiety: 'from-yellow-600 to-amber-800',
-  moderate_anxiety: 'from-orange-600 to-red-800',
-  stress: 'from-red-600 to-rose-800',
-  suspected_discomfort: 'from-red-500 to-pink-700',
+  sleeping: 'from-[#ddf4d8] via-[#fffdf7] to-[#fff0cf]',
+  resting: 'from-[#e5f4fa] via-[#fffdf7] to-[#ddf4d8]',
+  playing: 'from-[#ddf4d8] via-[#fff7df] to-[#ffe8bf]',
+  exploring: 'from-[#e5f4fa] via-[#fff7df] to-[#ffe1e9]',
+  eating: 'from-[#fff0cf] via-[#ffe8bf] to-[#ffd59a]',
+  mild_anxiety: 'from-[#fff0cf] via-[#ffe5b7] to-[#ffd59a]',
+  moderate_anxiety: 'from-[#ffe8bf] via-[#ffd7c6] to-[#ffe1e9]',
+  stress: 'from-[#ffe1e9] via-[#ffd2ca] to-[#ffc5ba]',
+  suspected_discomfort: 'from-[#ffe1e9] via-[#ffd7c6] to-[#fff0cf]',
 };
 
 // 告警等级→样式
 const ALERT_COLORS: Record<string, { ring: string; badge: string }> = {
-  none: { ring: 'ring-slate-500/30', badge: 'bg-slate-600 text-slate-300' },
-  info: { ring: 'ring-blue-500/30', badge: 'bg-blue-600 text-blue-200' },
-  warning: { ring: 'ring-amber-500/50', badge: 'bg-amber-600 text-amber-200' },
-  critical: { ring: 'ring-red-500/70 alert-pulse', badge: 'bg-red-600 text-red-200 animate-pulse' },
+  none: { ring: 'ring-[#f4c985]/60', badge: 'bg-[#fff0cf] text-[#9b6a3a]' },
+  info: { ring: 'ring-[#9fd1df]/70', badge: 'bg-[#e5f4fa] text-[#3487a3]' },
+  warning: { ring: 'ring-[#ffb650]/70', badge: 'bg-[#fff0cf] text-[#b36a11]' },
+  critical: { ring: 'ring-[#f56d5f]/70 alert-pulse', badge: 'bg-[#ffe1e9] text-[#b94235] animate-pulse' },
 };
 
 export default function PetStatusCard({
   petName, state, stateDisplay, alertLevel, anxietyScore,
   todaySummary, todayAlerts, connected
 }: PetStatusCardProps) {
-  const bgGradient = STATE_BG[state] || 'from-slate-600 to-slate-800';
+  const bgGradient = STATE_BG[state] || 'from-[#fffdf7] to-[#fff0cf]';
   const alertStyle = ALERT_COLORS[alertLevel] || ALERT_COLORS.none;
   const isAnxious = ['mild_anxiety', 'moderate_anxiety', 'stress'].includes(state);
 
@@ -55,21 +55,21 @@ export default function PetStatusCard({
   return (
     <div className={`
       relative overflow-hidden rounded-2xl bg-gradient-to-br ${bgGradient}
-      ring-2 ${alertStyle.ring} transition-all duration-500
+      ring-2 ${alertStyle.ring} transition-all duration-500 shadow-[0_20px_50px_rgba(154,86,23,0.16)]
       ${isAnxious ? 'status-card-glow' : ''}
     `}>
       {/* 装饰背景 */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/20 blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 w-48 h-48 rounded-full bg-white/10 blur-3xl" />
+      <div className="absolute inset-0 opacity-60">
+        <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/60 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 w-48 h-48 rounded-full bg-[#ffd59a]/40 blur-3xl" />
       </div>
 
       <div className="relative p-6">
         {/* 顶部：连接状态 + 告警徽章 */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-emerald-400' : 'bg-red-400'} animate-pulse`} />
-            <span className="text-xs text-white/60">
+            <span className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-[#4a9f75]' : 'bg-[#f56d5f]'} animate-pulse`} />
+            <span className="text-xs text-[#9b6a3a]">
               {connected ? '实时监测中' : '连接中...'}
             </span>
           </div>
@@ -87,21 +87,21 @@ export default function PetStatusCard({
             {isAnxious ? '😿' : state === 'sleeping' ? '😴' : 
              state === 'playing' ? '😸' : state === 'resting' ? '😌' : '🐱'}
           </div>
-          <h2 className="text-3xl font-bold text-white mb-1">{petName}</h2>
-          <p className="text-2xl text-white/80 font-medium">{stateDisplay}</p>
+          <h2 className="text-3xl font-black text-[#7a3b12] mb-1">{petName}</h2>
+          <p className="text-2xl text-[#9b4d18] font-bold">{stateDisplay}</p>
           
           {/* 焦虑评分条 */}
           <div className="mt-4 max-w-xs mx-auto">
-            <div className="flex justify-between text-xs text-white/50 mb-1">
+            <div className="flex justify-between text-xs text-[#9b6a3a] mb-1">
               <span>放松</span>
               <span>焦虑指数: {Math.round(anxietyScore * 100)}%</span>
               <span>应激</span>
             </div>
-            <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+            <div className="h-2 bg-white/70 rounded-full overflow-hidden border border-[#f4c985]/60">
               <div 
                 className={`h-full rounded-full transition-all duration-1000 ${
-                  anxietyScore > 0.7 ? 'bg-red-500' :
-                  anxietyScore > 0.3 ? 'bg-amber-500' : 'bg-emerald-500'
+                  anxietyScore > 0.7 ? 'bg-[#f56d5f]' :
+                  anxietyScore > 0.3 ? 'bg-[#ff9a1f]' : 'bg-[#4a9f75]'
                 }`}
                 style={{ width: `${Math.min(100, anxietyScore * 100)}%` }}
               />
@@ -112,19 +112,19 @@ export default function PetStatusCard({
         {/* 底部：行为分布条 */}
         {sortedBehaviors.length > 0 && (
           <div className="mt-4">
-            <p className="text-xs text-white/50 mb-2">📊 今日活动分布</p>
-            <div className="flex h-6 rounded-full overflow-hidden bg-white/10">
+            <p className="text-xs text-[#9b6a3a] mb-2">📊 今日活动分布</p>
+            <div className="flex h-6 rounded-full overflow-hidden bg-white/70 border border-[#f4c985]/50">
               {sortedBehaviors.map(([behavior, pct]) => {
                 const colors: Record<string, string> = {
-                  sleeping: 'bg-indigo-400', resting: 'bg-cyan-400',
-                  playing: 'bg-emerald-400', walking: 'bg-violet-400',
-                  eating: 'bg-amber-400', pacing: 'bg-orange-400',
-                  grooming: 'bg-pink-400',
+                  sleeping: 'bg-[#8fcf9b]', resting: 'bg-[#9fd1df]',
+                  playing: 'bg-[#4a9f75]', walking: 'bg-[#ffbf5e]',
+                  eating: 'bg-[#ff9a1f]', pacing: 'bg-[#f56d5f]',
+                  grooming: 'bg-[#f6a6b7]',
                 };
                 return (
                   <div
                     key={behavior}
-                    className={`${colors[behavior] || 'bg-slate-400'} transition-all duration-500`}
+                    className={`${colors[behavior] || 'bg-[#ddb06d]'} transition-all duration-500`}
                     style={{ width: `${pct}%` }}
                     title={`${behavior}: ${pct}%`}
                   />
@@ -133,7 +133,7 @@ export default function PetStatusCard({
             </div>
             <div className="flex flex-wrap gap-2 mt-2">
               {sortedBehaviors.map(([behavior, pct]) => (
-                <span key={behavior} className="text-xs text-white/60 flex items-center gap-1">
+                <span key={behavior} className="text-xs text-[#9b6a3a] flex items-center gap-1">
                   <span>{BEHAVIOR_EMOJI[behavior] || '❓'}</span>
                   <span>{behavior}</span>
                   <span>{pct}%</span>
@@ -144,22 +144,22 @@ export default function PetStatusCard({
         )}
 
         {/* 统计数字 */}
-        <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-white/10">
+        <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-[#f4c985]/60">
           <div className="text-center">
-            <p className="text-2xl font-bold text-white">{todayAlerts}</p>
-            <p className="text-xs text-white/50">今日告警</p>
+            <p className="text-2xl font-black text-[#7a3b12]">{todayAlerts}</p>
+            <p className="text-xs text-[#9b6a3a]">今日告警</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold text-white">
+            <p className="text-2xl font-black text-[#7a3b12]">
               {todaySummary?.sleeping || 0}%
             </p>
-            <p className="text-xs text-white/50">睡眠占比</p>
+            <p className="text-xs text-[#9b6a3a]">睡眠占比</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold text-emerald-300">
+            <p className="text-2xl font-black text-[#4a9f75]">
               {anxietyScore < 0.2 ? '😊 良好' : anxietyScore < 0.5 ? '😐 关注' : '😟 警戒'}
             </p>
-            <p className="text-xs text-white/50">综合评估</p>
+            <p className="text-xs text-[#9b6a3a]">综合评估</p>
           </div>
         </div>
       </div>

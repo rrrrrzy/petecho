@@ -9,13 +9,13 @@ module.exports = {
     extend: {
       colors: {
         pet: {
-          primary: '#6366F1',     // Indigo
-          secondary: '#8B5CF6',   // Violet
-          success: '#10B981',     // Emerald
-          warning: '#F59E0B',     // Amber
-          danger: '#EF4444',      // Red
-          calm: '#06B6D4',        // Cyan
-          sleep: '#6B7280',       // Gray
+          primary: '#FF9A1F',     // Honey orange
+          secondary: '#F56D5F',   // Coral
+          success: '#4A9F75',     // Mint green
+          warning: '#FFB650',     // Warm amber
+          danger: '#D84D3F',      // Warm red
+          calm: '#3487A3',        // Soft blue
+          sleep: '#DDF4D8',       // Mint cream
         }
       },
       animation: {

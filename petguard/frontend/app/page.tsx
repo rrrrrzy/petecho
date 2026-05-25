@@ -119,7 +119,7 @@ export default function OwnerDashboard() {
     try {
       setShowIntervention(true);
       
-      // AI 拟声 → 调用小米 MiMo 语音合成 API
+      // 专属声音安抚 → 调用小米 MiMo 语音合成 API
       if (type === 'ai_voice') {
         const customText = (document.querySelector('#comfort-text') as HTMLInputElement)?.value || '';
         const resp = await fetch('/api/voice/comfort', {
@@ -166,11 +166,11 @@ export default function OwnerDashboard() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl mb-4 animate-bounce-gentle">🐾</div>
-          <h2 className="text-xl text-slate-400 mb-2">正在连接 PetGuard...</h2>
-          <p className="text-sm text-slate-600">请确保后端服务已启动</p>
+          <h2 className="text-xl text-[#7a3b12] font-bold mb-2">正在连接 宠在声边 PetEcho...</h2>
+          <p className="text-sm text-[#9b6a3a]">请确保后端服务已启动</p>
           <div className="mt-4 flex justify-center gap-1">
             {[0, 1, 2].map(i => (
-              <div key={i} className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"
+              <div key={i} className="w-2 h-2 bg-[#ff9a1f] rounded-full animate-pulse"
                    style={{ animationDelay: `${i * 0.2}s` }} />
             ))}
           </div>
@@ -191,22 +191,22 @@ export default function OwnerDashboard() {
 
       {/* 安抚进行中提示 */}
       {showIntervention && (
-        <div className="mb-4 p-3 bg-indigo-500/20 border border-indigo-500/50 rounded-xl flex items-center gap-3 animate-pulse">
+        <div className="mb-4 p-3 bg-[#fff0cf] border border-[#f4c985] rounded-xl flex items-center gap-3 animate-pulse shadow-[0_12px_30px_rgba(154,86,23,0.10)]">
           <span className="text-2xl">📢</span>
           <div>
-            <p className="text-indigo-300 font-medium">正在播放主人安抚语音...</p>
-            <p className="text-xs text-indigo-400">「豆包乖，爸爸很快就回来啦~」</p>
+            <p className="text-[#7a3b12] font-semibold">正在播放主人安抚语音...</p>
+            <p className="text-xs text-[#9b6a3a]">「豆包乖，爸爸很快就回来啦~」</p>
           </div>
         </div>
       )}
 
       {/* 安抚有效提示 */}
       {interventionResult === 'effective' && (
-        <div className="mb-4 p-3 bg-emerald-500/20 border border-emerald-500/50 rounded-xl flex items-center gap-3">
+        <div className="mb-4 p-3 bg-[#ddf4d8] border border-[#91cf9a] rounded-xl flex items-center gap-3 shadow-[0_12px_30px_rgba(74,159,117,0.12)]">
           <span className="text-2xl">✅</span>
           <div>
-            <p className="text-emerald-300 font-medium">安抚有效！</p>
-            <p className="text-xs text-emerald-400">豆包听到主人声音后逐渐平静下来</p>
+            <p className="text-[#2f7c58] font-semibold">安抚有效！</p>
+            <p className="text-xs text-[#4a9f75]">豆包听到主人声音后逐渐平静下来</p>
           </div>
         </div>
       )}
